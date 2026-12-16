@@ -13,10 +13,6 @@ for (const button of planButtons) {
   button.addEventListener("click", () => showPlans(button.dataset.plans));
 }
 
-for (const link of document.querySelectorAll("[data-show-plans]")) {
-  link.addEventListener("click", () => showPlans(link.dataset.showPlans));
-}
-
 showPlans("gestao");
 planSwitcher.hidden = false;
 
@@ -24,23 +20,12 @@ const form = document.getElementById("briefing");
 const business = document.getElementById("empresa");
 const interest = document.getElementById("interesse");
 const objective = document.getElementById("objetivo");
-const result = document.getElementById("briefing-result");
-const message = document.getElementById("mensagem");
-const status = document.getElementById("copy-status");
-const copyButton = document.getElementById("copy-message");
+const whatsappContact = document.getElementById("whatsapp-contact");
 
 form.hidden = false;
 
-for (const link of document.querySelectorAll("[data-interest]")) {
-  link.addEventListener("click", () => {
-    interest.value = link.dataset.interest;
-    result.hidden = true;
-  });
-}
-
-form.addEventListener("input", () => {
+business.addEventListener("input", () => {
   business.setCustomValidity("");
-  result.hidden = true;
 });
 
 form.addEventListener("submit", (event) => {
@@ -59,19 +44,7 @@ form.addEventListener("submit", (event) => {
     `Interesse: ${interest.value}`,
   ];
   if (goal) lines.push(`Objetivo: ${goal}`);
-  message.value = lines.join("\n");
-  status.textContent = "";
-  result.hidden = false;
-  message.focus();
-});
-
-copyButton.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(message.value);
-    status.textContent = "Mensagem copiada. Abra o Instagram e cole na conversa.";
-  } catch {
-    message.focus();
-    message.select();
-    status.textContent = "O texto está selecionado. Use a opção de copiar do seu dispositivo.";
-  }
+  const destination = new URL(whatsappContact.href);
+  destination.searchParams.set("text", lines.join("\n"));
+  window.location.assign(destination);
 });

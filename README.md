@@ -10,7 +10,7 @@ Abra [a prévia no navegador](http://127.0.0.1:4173/).
 
 Os seis planos e seus valores vêm das propostas comerciais da Konnect Web. A página apresenta as entregas principais, e o catálogo de serviços fundamenta os projetos citados.
 
-O formulário monta a mensagem no navegador. O visitante pode copiá-la e abrir o perfil `@konnectwebcop` para enviar a mensagem pelo Instagram. A imagem principal é uma ilustração de site responsivo gerada com ImageGen.
+Os botões de contato abrem o WhatsApp comercial com uma mensagem pronta para o serviço ou plano escolhido. O formulário do site abre a mesma conversa com os dados informados pelo visitante. A imagem principal é uma ilustração de site responsivo gerada com ImageGen.
 
 <details>
 <summary>Prompt da imagem principal</summary>
